@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club Creativo · Catálogo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Quicksand:wght@500;700&display=swap">
+<style>
+:root{--suave:#e9f4ed;--verde:#1d6b43;--oscuro:#11422a;--blanco:#fff;--burbuja:'Chango',cursive;--texto:'Quicksand',system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blanco);color:var(--oscuro);font:500 16px/1.4 var(--texto)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--verde);background:var(--verde);color:var(--blanco);border-radius:99px;padding:10px 20px;font-weight:700}
+button.claro{background:var(--blanco);color:var(--oscuro);border-color:var(--blanco)}
+button.borde{background:transparent;color:var(--verde)}
+:focus-visible{outline:3px dashed var(--oscuro);outline-offset:3px}
+input,select,textarea{width:100%;border:2px solid #a9cfb9;border-radius:14px;padding:10px 12px;background:#fff}
+label{display:block;font-weight:700;margin:10px 0 4px}
+.hero{position:relative;max-width:860px;margin:20px auto;min-height:540px;display:grid;place-items:center;text-align:center;color:var(--blanco);padding:70px 40px}
+.hero>svg.nube{position:absolute;inset:0;width:100%;height:100%;fill:var(--verde)}
+.hero>div{position:relative;width:100%}
+.logo{width:min(330px,80%);display:block;margin:0 auto}
+h1{font:400 clamp(38px,10vw,80px)/1.05 var(--burbuja);margin:6px 0}
+.sub{text-transform:uppercase;letter-spacing:.08em;font-size:clamp(15px,4vw,26px);margin:0 0 20px}
+main{max-width:1000px;margin:auto;padding:20px 16px 110px}
+h2{font:400 clamp(26px,6vw,38px)/1.2 var(--burbuja);color:var(--verde);text-align:center}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.prod{background:var(--blanco);border:2px solid #a9cfb9;border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.foto{aspect-ratio:1;border-radius:16px;background:var(--suave) center/cover;display:grid;place-items:center;font:40px var(--burbuja);color:var(--verde)}
+.prod h3{margin:0;font-size:17px}.prod p{margin:0 0 auto;font-weight:700;color:var(--verde)}
+#abrir{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 18px #11422a55;border-color:var(--blanco)}
+dialog{border:0;border-radius:26px;background:var(--blanco);color:var(--oscuro);width:min(480px,calc(100% - 24px));max-height:90vh;padding:20px}
+dialog::backdrop{background:#11422a88}
+dialog h2{margin:0 0 10px}
+.item{display:flex;align-items:center;gap:8px;border-bottom:2px dotted #a9cfb9;padding:8px 0}
+.item span{flex:1;min-width:0}.item button{padding:4px 12px}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#editor{background:var(--suave);border-radius:24px;padding:20px;margin-bottom:30px}
+.prod label,.fila label{display:flex;gap:8px;align-items:center;text-align:left;margin:0;font-weight:500}
+input[type=checkbox]{width:auto;accent-color:var(--verde)}
+.fila{display:flex;gap:8px;margin-bottom:8px}.fila input{min-width:0}.fila button{padding:4px 14px}
+#estado{font-weight:700}
+.carrusel{position:relative;max-width:860px;margin:0 auto;padding:12px 16px 0}
+#pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:26px;scrollbar-width:none}
+#pista::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;background:var(--suave);display:grid;place-items:center;text-align:center;padding:0;font:28px var(--burbuja);color:var(--verde)}
+.slide img{width:100%;height:100%;object-fit:cover;grid-area:1/1;min-height:0}
+.slide{grid-template:100%/100%;overflow:hidden}
+.flecha{position:absolute;top:50%;translate:0 -50%;width:42px;height:42px;padding:0}
+#antes{left:24px}#despues{right:24px}
+.mini{width:48px;height:48px;object-fit:cover;border-radius:10px}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <svg class="nube" id="nube" aria-hidden="true"></svg>
+  <div>
+    <svg class="logo" viewBox="0 0 320 170" aria-hidden="true">
+      <path id="arco" d="M35 130 A125 105 0 0 1 285 130" fill="none"/>
+      <text fill="#fff" font-size="23" letter-spacing="3" font-family="Quicksand,sans-serif" font-weight="700"><textPath href="#arco" startOffset="50%" text-anchor="middle">HECHO CON AMOR</textPath></text>
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M160 82C140 68 118 68 98 76V145C118 137 140 138 160 150C180 138 202 137 222 145V76C202 68 180 68 160 82ZM160 82V150"/>
+        <path d="M112 94q17-5 34 3M112 109q17-5 34 3M112 124q17-5 34 3M174 97q17-8 34-3M174 112q17-8 34-3"/>
+        <path d="M191 119c-7-10-20 2 0 14c20-12 7-24 0-14Z"/>
+      </g>
+    </svg>
+    <h1>CLUB<br>CREATIVO</h1>
+    <p class="sub">Catálogo de pedidos</p>
+    <button class="claro" onclick="document.getElementById('catalogo').scrollIntoView()">EMPEZAR</button>
+  </div>
+</header>
+<section class="carrusel" aria-label="Fotos destacadas">
+  <div id="pista"></div>
+  <button class="claro flecha" id="antes" aria-label="Foto anterior">‹</button>
+  <button class="claro flecha" id="despues" aria-label="Foto siguiente">›</button>
+</section>
+
+<main id="catalogo">
+  <section id="editor" hidden>
+    <h2>Mi catálogo</h2>
+    <p id="estado" role="status"></p>
+    <label for="token">Clave de GitHub (se guarda solo en este dispositivo)</label>
+    <input id="token" type="password" autocomplete="off">
+    <div class="acciones"><button type="button" onclick="conectar()">Conectar</button><button type="button" class="borde" onclick="olvidar()">Olvidar clave</button></div>
+    <label for="wa">Tu WhatsApp (con 549 y código de área, sin 15)</label>
+    <input id="wa" inputmode="numeric" placeholder="549 11 ...">
+    <label for="fotosCar">Fotos del carrusel de portada (podés elegir varias)</label>
+    <input id="fotosCar" type="file" accept="image/*" multiple>
+    <div id="listaCar"></div>
+    <form id="form">
+      <label for="nom">Nombre del producto</label><input id="nom" required>
+      <label for="cat">Categoría</label><input id="cat" required list="cats"><datalist id="cats"></datalist>
+      <label for="pre">Precio en pesos (vacío = a consultar)</label><input id="pre" type="number" min="0">
+      <label for="img">Foto</label><input id="img" type="file" accept="image/*">
+      <label>Adicionales (elástico, anillado, etc.)</label>
+      <div id="extras"></div>
+      <button type="button" class="borde" onclick="filaExtra()">Sumar adicional</button>
+      <div class="fila" style="margin-top:12px"><label><input type="checkbox" id="pers"> El cliente puede escribir un nombre para personalizarlo</label></div>
+      <div class="acciones"><button id="guardar">Agregar producto</button></div>
+    </form>
+    <div id="lista"></div>
+  </section>
+  <h2>Elegí lo tuyo</h2>
+  <div class="filtros" id="filtros"></div>
+  <div class="grilla" id="grilla"></div>
+</main>
+
+<button id="abrir" onclick="carrito.showModal()">Mi pedido (<span id="cuenta">0</span>)</button>
+
+<dialog id="carrito" aria-label="Mi pedido">
+  <h2>Mi pedido</h2>
+  <div id="items"></div>
+  <p><strong id="total"></strong></p>
+  <label for="cliente">Tu nombre</label><input id="cliente">
+  <label for="notas">Personalización o aclaraciones</label><textarea id="notas" rows="3" placeholder="Nombre para la tapa, colores, fecha..."></textarea>
+  <p id="aviso" role="status"></p>
+  <textarea id="copia" rows="6" readonly hidden aria-label="Texto del pedido"></textarea>
+  <div class="acciones"><button onclick="enviar()">Enviar pedido</button><button class="borde" onclick="carrito.close()">Seguir mirando</button></div>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const INSTAGRAM='club_creativo12';
+const WHATSAPP='5491130520901';
+let datos={whatsapp:'',productos:[
+ ['Agenda personalizada','Agendas',[{nombre:'Elástico',precio:''}],true],['Plancha de stickers','Stickers',[],true],['Kit docente','Kits docentes',[],false]
+].map((p,i)=>({id:i+1,nombre:p[0],categoria:p[1],precio:'',foto:'',extras:p[2],personaliza:p[3]}))};
+let carro=[],filtro='Todo',editando=null,sha=null,conectado=false;
+const editar=location.hash==='#editar';
+const leer=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const grabar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const plata=n=>'$'+Number(n).toLocaleString('es-AR');
+const precio=p=>p.precio===''?'A consultar':plata(p.precio);
+const masExtra=x=>x.precio===''?x.nombre:`${x.nombre} (+${plata(x.precio)})`;
+const vistas={}; // fotos recién subidas, mientras GitHub publica
+function el(tag,props={},...hijos){const e=Object.assign(document.createElement(tag),props);e.append(...hijos);return e}
+
+function nube(){
+  const h=$('hero'),w=h.clientWidth,a=h.clientHeight,r=Math.min(w,a)*.11,cx=w/2,cy=a/2,rx=w/2-r,ry=a/2-r;
+  const largo=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry))),n=Math.round(largo/(r*1.55));
+  let s=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`;
+  for(let i=0;i<n;i++){const t=i/n*2*Math.PI-Math.PI/2;s+=`<circle cx="${cx+rx*Math.cos(t)}" cy="${cy+ry*Math.sin(t)}" r="${r}"/>`}
+  $('nube').innerHTML=s;
+}
+
+function tarjeta(p){
+  const foto=el('div',{className:'foto',textContent:p.foto?'':p.nombre[0]});
+  if(p.foto)foto.style.backgroundImage=`url("${vistas[p.foto]||p.foto}")`;
+  const checks=(p.extras||[]).map(x=>el('input',{type:'checkbox',value:x.nombre}));
+  const nombre=p.personaliza?el('input',{placeholder:'Tu nombre',ariaLabel:'Nombre para personalizar '+p.nombre,maxLength:60}):null;
+  return el('article',{className:'prod'},foto,el('h3',{textContent:p.nombre}),el('p',{textContent:precio(p)}),
+    ...(p.extras||[]).map((x,i)=>el('label',{},checks[i],masExtra(x))),...(nombre?[nombre]:[]),
+    el('button',{textContent:'Sumar al carrito',onclick:()=>{
+      const nuevo={id:p.id,extras:checks.filter(c=>c.checked).map(c=>c.value),nombre:nombre?nombre.value.trim():'',cant:1};
+      const igual=carro.find(l=>l.id===nuevo.id&&l.nombre===nuevo.nombre&&l.extras.join()===nuevo.extras.join());
+      if(igual)igual.cant++;else carro.push(nuevo);
+      checks.forEach(c=>c.checked=false);if(nombre)nombre.value='';pintarCarrito()}}));
+}
+let mostradas;
+function pintarCarrusel(){
+  const propias=datos.carrusel||[];
+  const fotos=propias.length?propias:datos.productos.map(p=>p.foto).filter(Boolean);
+  if(editar)$('listaCar').replaceChildren(...propias.map((f,i)=>el('div',{className:'item'},el('img',{className:'mini',src:vistas[f]||f,alt:''}),el('span',{textContent:'Foto '+(i+1)}),
+    el('button',{type:'button',className:'borde',textContent:'Quitar',onclick:async()=>{
+      if(!puedeEditar())return;
+      datos.carrusel=datos.carrusel.filter(x=>x!==f);pintar();
+      if(await publicar())await borrarFoto(f)}}))));
+  if(mostradas===fotos.join())return;
+  mostradas=fotos.join();
+  $('pista').replaceChildren(...(fotos.length?fotos.map(f=>el('div',{className:'slide'},el('img',{src:vistas[f]||f,alt:'Trabajo de Club Creativo'}))):
+    ['Agendas','Stickers','Kits docentes'].map(t=>el('div',{className:'slide',textContent:t}))));
+  $('pista').scrollLeft=0;
+}
+let pausa=0;
+function mover(d){
+  const p=$('pista'),n=p.children.length,w=p.clientWidth;
+  if(n<2||!w)return;
+  p.scrollTo({left:((Math.round(p.scrollLeft/w)+d+n)%n)*w,behavior:'smooth'});
+}
+const tocar=()=>pausa=Date.now()+6000;
+$('antes').onclick=()=>{tocar();mover(-1)};
+$('despues').onclick=()=>{tocar();mover(1)};
+['pointerdown','touchstart','touchmove','wheel'].forEach(e=>$('pista').addEventListener(e,tocar,{passive:true}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(Date.now()>pausa&&!document.hidden)mover(1)},3000);
+
+function pintar(){
+  pintarCarrusel();
+  const cats=[...new Set(datos.productos.map(p=>p.categoria))];
+  if(!cats.includes(filtro))filtro='Todo';
+  $('filtros').replaceChildren(...['Todo',...cats].map(c=>el('button',{className:c===filtro?'':'borde',textContent:c,onclick:()=>{filtro=c;pintar()}})));
+  $('cats').replaceChildren(...cats.map(c=>el('option',{value:c})));
+  $('grilla').replaceChildren(...datos.productos.filter(p=>filtro==='Todo'||p.categoria===filtro).map(tarjeta));
+  if(editar)$('lista').replaceChildren(...datos.productos.map(p=>el('div',{className:'item'},el('span',{textContent:`${p.nombre} · ${precio(p)}`}),
+    el('button',{className:'borde',textContent:'Editar',onclick:()=>cargar(p)}),
+    el('button',{className:'borde',textContent:'Borrar',onclick:e=>{
+      const b=e.target;if(b.textContent==='Borrar'){b.textContent='¿Seguro?';return}
+      borrar(p)}}))));
+  pintarCarrito();
+}
+
+const lineas=()=>carro.flatMap(l=>{
+  const p=datos.productos.find(x=>x.id===l.id);if(!p||l.cant<1)return[];
+  const ex=(p.extras||[]).filter(x=>l.extras.includes(x.nombre));
+  const partes=[p,...ex];
+  const unidad=partes.reduce((s,x)=>s+(Number(x.precio)||0),0),falta=partes.some(x=>x.precio==='');
+  const detalle=[p.nombre,...ex.map(x=>'+ '+x.nombre),l.nombre&&`(nombre: ${l.nombre})`].filter(Boolean).join(' ');
+  return[{l,detalle,unidad,falta}];
+});
+const valor=x=>x.unidad?plata(x.unidad)+(x.falta?' + a consultar':''):'A consultar';
+function total(){
+  const ls=lineas(),suma=ls.reduce((s,x)=>s+x.unidad*x.l.cant,0);
+  if(!ls.length)return'';
+  return'Total: '+(suma?plata(suma)+(ls.some(x=>x.falta)?' + a consultar':''):'a consultar');
+}
+function pintarCarrito(){
+  carro=carro.filter(l=>l.cant>0);
+  const cambiar=(l,d)=>{l.cant+=d;pintarCarrito()};
+  const ls=lineas();
+  $('items').replaceChildren(...(ls.length?ls.map(x=>el('div',{className:'item'},el('span',{textContent:`${x.detalle} · ${valor(x)}`}),
+    el('button',{className:'borde',textContent:'−',ariaLabel:'Quitar uno',onclick:()=>cambiar(x.l,-1)}),el('b',{textContent:x.l.cant}),
+    el('button',{className:'borde',textContent:'+',ariaLabel:'Sumar uno',onclick:()=>cambiar(x.l,1)}))):[el('p',{textContent:'Todavía no sumaste productos.'})]));
+  $('total').textContent=total();
+  $('cuenta').textContent=ls.reduce((s,x)=>s+x.l.cant,0);
+  grabar('cc_carrito',carro);
+}
+
+function enviar(){
+  if(!lineas().length){$('aviso').textContent='Sumá al menos un producto.';return}
+  const nombre=$('cliente').value.trim();
+  if(!nombre){$('aviso').textContent='Escribí tu nombre para enviar el pedido.';$('cliente').focus();return}
+  const texto=['¡Hola Club Creativo! Quiero hacer este pedido:','',...lineas().map(x=>`• ${x.l.cant} x ${x.detalle}: ${valor(x)}`),'',total(),'Nombre: '+nombre,$('notas').value.trim()&&'Aclaraciones: '+$('notas').value.trim()].filter(x=>x!==false).join('\n').trim();
+  const num=(datos.whatsapp||WHATSAPP).replace(/\D/g,'');
+  if(num){location.href=`https://wa.me/${num}?text=${encodeURIComponent(texto)}`;return}
+  $('copia').value=texto;$('copia').hidden=false;
+  const manual=()=>{$('copia').select();$('aviso').replaceChildren('Copiá este texto y pegalo en nuestro ',link())};
+  const link=()=>el('a',{href:'https://ig.me/m/'+INSTAGRAM,target:'_blank',rel:'noopener',textContent:'chat de Instagram'});
+  (navigator.clipboard?navigator.clipboard.writeText(texto):Promise.reject()).then(()=>$('aviso').replaceChildren('Pedido copiado. Pegalo en nuestro ',link()),manual);
+}
+
+// --- Guardado en GitHub ---
+const dueno=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'';
+const repo=location.pathname.split('/').filter(x=>x&&!x.endsWith('.html'))[0]||location.hostname;
+const clave=()=>leer('cc_token')||'';
+const estado=t=>$('estado').textContent=t;
+async function gh(ruta,metodo='GET',cuerpo){
+  const r=await fetch(`https://api.github.com/repos/${dueno}/${repo}/contents/${ruta}`,{method:metodo,cache:'no-store',headers:{Authorization:'Bearer '+clave(),Accept:'application/vnd.github+json'},body:cuerpo&&JSON.stringify(cuerpo)});
+  if(!r.ok)throw Object.assign(new Error(r.status),{status:r.status});
+  return r.json();
+}
+const b64=t=>btoa(Array.from(new TextEncoder().encode(t),c=>String.fromCharCode(c)).join(''));
+const deB64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function conectar(){
+  if($('token').value.trim())grabar('cc_token',$('token').value.trim());
+  conectado=false;
+  if(!dueno){estado('Vista de prueba: los cambios no se guardan hasta que subas la página a GitHub Pages.');return}
+  if(!clave()){estado('Pegá tu clave de GitHub y tocá Conectar para poder guardar.');return}
+  try{
+    await gh('index.html');
+    try{const f=await gh('catalogo.json');sha=f.sha;datos=JSON.parse(deB64(f.content))}
+    catch(e){if(e.status!==404)throw e;sha=null}
+    conectado=true;$('token').value='';$('wa').value=datos.whatsapp||WHATSAPP;pintar();
+    estado('Conectada. Lo que guardes lo ven todos en uno o dos minutos.');
+  }catch{estado('No pude conectar. Revisá que la clave tenga permiso "Contents: Read and write" sobre este repositorio.')}
+}
+function olvidar(){try{localStorage.removeItem('cc_token')}catch{}conectado=false;estado('Clave borrada de este dispositivo.')}
+async function publicar(){
+  if(!conectado)return false;
+  estado('Guardando...');
+  try{
+    const r=await gh('catalogo.json','PUT',{message:'Actualizar catálogo',content:b64(JSON.stringify(datos)),...(sha&&{sha})});
+    sha=r.content.sha;estado('Guardado. Se ve para todos en uno o dos minutos.');return true;
+  }catch(e){estado(e.status===409?'El catálogo cambió desde otro dispositivo. Recargá la página y repetí el cambio.':'No se pudo guardar. Revisá tu conexión y tocá Conectar.');conectado=false;return false}
+}
+async function borrarFoto(ruta){
+  if(!ruta||!ruta.startsWith('fotos/'))return;
+  try{const f=await gh(ruta);await gh(ruta,'DELETE',{message:'Borrar foto',sha:f.sha})}catch{}
+}
+// con clave guardada o ya en la web, no se edita sin conexión (se perderían los cambios)
+const puedeEditar=()=>{if(conectado||!dueno)return true;estado('Primero conectá tu clave de GitHub.');$('editor').scrollIntoView();return false};
+
+function achicar(file){
+  return new Promise((ok,mal)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=el('canvas',{width:i.width*k,height:i.height*k}),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.75));URL.revokeObjectURL(i.src)};i.onerror=mal;i.src=URL.createObjectURL(file)});
+}
+function filaExtra(x={nombre:'',precio:''}){
+  const f=el('div',{className:'fila'},el('input',{placeholder:'Ej: Elástico',ariaLabel:'Adicional',value:x.nombre}),el('input',{type:'number',min:0,placeholder:'Precio extra',ariaLabel:'Precio del adicional',value:x.precio}),el('button',{type:'button',className:'borde',textContent:'×',ariaLabel:'Quitar adicional'}));
+  f.lastChild.onclick=()=>f.remove();$('extras').append(f);
+}
+function limpiar(){editando=null;$('form').reset();$('extras').replaceChildren();$('guardar').textContent='Agregar producto'}
+function cargar(p){
+  limpiar();editando=p.id;$('nom').value=p.nombre;$('cat').value=p.categoria;$('pre').value=p.precio;$('pers').checked=!!p.personaliza;
+  (p.extras||[]).forEach(filaExtra);$('guardar').textContent='Guardar cambios';$('nom').focus();
+}
+async function borrar(p){
+  if(!puedeEditar())return;
+  datos.productos=datos.productos.filter(x=>x!==p);pintar();
+  if(await publicar())await borrarFoto(p.foto);
+}
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  if(!puedeEditar())return;
+  $('guardar').disabled=true;
+  try{
+    const previo=datos.productos.find(p=>p.id===editando),vieja=previo?previo.foto:'';
+    let foto=vieja;
+    if($('img').files[0]){
+      estado('Subiendo foto...');
+      const data=await achicar($('img').files[0]);
+      if(conectado){foto=`fotos/${Date.now()}.jpg`;await gh(foto,'PUT',{message:'Subir foto',content:data.split(',')[1]});vistas[foto]=data}
+      else foto=data;
+    }
+    const extras=[...$('extras').children].map(f=>({nombre:f.children[0].value.trim(),precio:f.children[1].value})).filter(x=>x.nombre);
+    const p={id:previo?previo.id:Date.now(),nombre:$('nom').value.trim(),categoria:$('cat').value.trim(),precio:$('pre').value,foto,extras,personaliza:$('pers').checked};
+    if(previo)Object.assign(previo,p);else datos.productos.push(p);
+    limpiar();pintar();
+    if(await publicar()&&vieja!==foto)await borrarFoto(vieja);
+  }catch{estado('No se pudo subir la foto. Probá con un JPG o PNG y revisá la conexión.')}
+  finally{$('guardar').disabled=false}
+};
+$('wa').onchange=()=>{if(!puedeEditar())return;datos.whatsapp=$('wa').value;publicar()};
+
+$('fotosCar').onchange=async e=>{
+  const archivos=[...e.target.files];
+  if(!archivos.length||!puedeEditar())return;
+  e.target.disabled=true;
+  try{
+    for(const [i,a] of archivos.entries()){
+      estado(`Subiendo foto ${i+1} de ${archivos.length}...`);
+      const data=await achicar(a);let f=data;
+      if(conectado){f=`fotos/portada-${Date.now()}.jpg`;await gh(f,'PUT',{message:'Foto de portada',content:data.split(',')[1]});vistas[f]=data}
+      (datos.carrusel||=[]).push(f);
+    }
+  }catch{estado('Alguna foto no se pudo subir. Probá de nuevo con JPG o PNG.')}
+  pintar();await publicar();
+  e.target.value='';e.target.disabled=false;
+};
+
+addEventListener('resize',nube);
+addEventListener('hashchange',()=>{if((location.hash==='#editar')!==editar)location.reload()});
+(async()=>{
+  nube();
+  try{const r=await fetch('catalogo.json?t='+Date.now(),{cache:'no-store'});if(r.ok)datos=await r.json()}catch{}
+  carro=leer('cc_carrito')||[];
+  pintar();nube();
+  if(editar){$('editor').hidden=false;$('wa').value=datos.whatsapp||WHATSAPP;await conectar()}
+})();
+</script>
+</body>
+</html>
