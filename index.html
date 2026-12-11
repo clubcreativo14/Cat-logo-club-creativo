@@ -41,7 +41,10 @@ dialog h2{margin:0 0 10px}
 .prod label,.fila label{display:flex;gap:8px;align-items:center;text-align:left;margin:0;font-weight:500}
 input[type=checkbox]{width:auto;accent-color:var(--verde)}
 .fila{display:flex;gap:8px;margin-bottom:8px}.fila input{min-width:0}.fila button{padding:4px 14px}
-#estado{font-weight:700}
+#estado{position:fixed;z-index:5;top:env(safe-area-inset-top,0px);left:0;right:0;margin:0;padding:10px 16px;text-align:center;font-weight:700;background:var(--oscuro);color:var(--blanco)}
+#estado:empty{display:none}
+.prod label.subir{display:block;text-align:center;border:2px dashed var(--verde);border-radius:99px;padding:8px;font-weight:700;cursor:pointer}
+.subir input{position:absolute;opacity:0;width:1px;height:1px}
 .carrusel{position:relative;max-width:860px;margin:0 auto;padding:12px 16px 0}
 #pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:26px;scrollbar-width:none}
 #pista::-webkit-scrollbar{display:none}
@@ -77,10 +80,11 @@ input[type=checkbox]{width:auto;accent-color:var(--verde)}
   <button class="claro flecha" id="despues" aria-label="Foto siguiente">›</button>
 </section>
 
+<p id="estado" role="status"></p>
 <main id="catalogo">
   <section id="editor" hidden>
     <h2>Mi catálogo</h2>
-    <p id="estado" role="status"></p>
+    
     <label for="token">Clave de GitHub (se guarda solo en este dispositivo)</label>
     <input id="token" type="password" autocomplete="off">
     <div class="acciones"><button type="button" onclick="conectar()">Conectar</button><button type="button" class="borde" onclick="olvidar()">Olvidar clave</button></div>
@@ -150,7 +154,12 @@ function tarjeta(p){
   if(p.foto)foto.style.backgroundImage=`url("${vistas[p.foto]||p.foto}")`;
   const checks=(p.extras||[]).map(x=>el('input',{type:'checkbox',value:x.nombre}));
   const nombre=p.personaliza?el('input',{placeholder:'Tu nombre',ariaLabel:'Nombre para personalizar '+p.nombre,maxLength:60}):null;
-  return el('article',{className:'prod'},foto,el('h3',{textContent:p.nombre}),el('p',{textContent:precio(p)}),
+  let subir=null;
+  if(editar){
+    const archivo=el('input',{type:'file',accept:'image/*',onchange:()=>cambiarFoto(p,archivo)});
+    subir=el('label',{className:'subir'},p.foto?'Cambiar foto':'Poner foto',archivo);
+  }
+  return el('article',{className:'prod'},foto,...(subir?[subir]:[]),el('h3',{textContent:p.nombre}),el('p',{textContent:precio(p)}),
     ...(p.extras||[]).map((x,i)=>el('label',{},checks[i],masExtra(x))),...(nombre?[nombre]:[]),
     el('button',{textContent:'Sumar al carrito',onclick:()=>{
       const nuevo={id:p.id,extras:checks.filter(c=>c.checked).map(c=>c.value),nombre:nombre?nombre.value.trim():'',cant:1};
@@ -282,6 +291,20 @@ const puedeEditar=()=>{if(conectado||!dueno)return true;estado('Primero conectá
 
 function achicar(file){
   return new Promise((ok,mal)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=el('canvas',{width:i.width*k,height:i.height*k}),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.75));URL.revokeObjectURL(i.src)};i.onerror=mal;i.src=URL.createObjectURL(file)});
+}
+async function cambiarFoto(p,input){
+  const a=input.files[0];
+  if(!a||!puedeEditar())return;
+  input.disabled=true;
+  try{
+    estado('Subiendo foto...');
+    const data=await achicar(a),vieja=p.foto;let f=data;
+    if(conectado){f=`fotos/${Date.now()}.jpg`;await gh(f,'PUT',{message:'Subir foto',content:data.split(',')[1]});vistas[f]=data}
+    p.foto=f;pintar();
+    if(!dueno)estado('Vista de prueba: la foto no se guarda. Hacelo desde tu link de GitHub.');
+    else if(await publicar())await borrarFoto(vieja);
+  }catch(e){estado(e.status?'GitHub no dejó subir la foto (error '+e.status+'). Revisá tu clave.':'No pude leer esa foto. Probá con otra.')}
+  input.disabled=false;
 }
 function filaExtra(x={nombre:'',precio:''}){
   const f=el('div',{className:'fila'},el('input',{placeholder:'Ej: Elástico',ariaLabel:'Adicional',value:x.nombre}),el('input',{type:'number',min:0,placeholder:'Precio extra',ariaLabel:'Precio del adicional',value:x.precio}),el('button',{type:'button',className:'borde',textContent:'×',ariaLabel:'Quitar adicional'}));
